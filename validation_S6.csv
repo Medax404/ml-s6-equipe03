@@ -1,0 +1,6 @@
+QUESTION,METRIQUE,SCORE_VALIDATION_2016,SCORE_BASELINE_NAIF_2016,PROTOCOLE
+A,MAE,2.5337,3.2209,"LightGBM perte L1 entraîné 2009-2015 et validé sur 2016, lignes NUMBER_OFFERS entre 1 et 50 (336034 lignes), 333 itérations."
+B,AUC,0.6925,0.5,"Score déclaré : 80/20 stratifié groupé par avis (21239 lignes de validation), AUC repondérée sur la répartition par pays de 2017, car les marchés 2017 sont des avis nouveaux."
+B_optimiste,AUC,0.8872,0.5,"80/20 aléatoire stratifié des 106189 lignes étiquetées 2015-2016 (graine 42) : surestime, des lots d'un même avis sont des deux côtés."
+B_groupe_avis,AUC,0.71,0.5,"80/20 stratifié groupé par avis (StratifiedGroupKFold, 1 pli sur 5), sans repondération."
+B_pessimiste,AUC,0.5905,0.5,"GroupKFold à 5 plis par pays (pays jamais vus) : simule un changement de population, sous-estime car la plupart des pays 2017 sont connus."
