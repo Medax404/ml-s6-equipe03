@@ -1,0 +1,5 @@
+modele,MAE_2016,gain_vs_naif_%,n_lignes_validation
+Baseline naïf (médiane constante),3.2209,-0.0,336034
+Médiane par pays,3.1028,3.7,336034
+LightGBM L1 sans pays,2.7082,15.9,336034
+LightGBM L1 complet,2.5337,21.3,336034
