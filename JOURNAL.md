@@ -28,3 +28,7 @@
 | 17:05 | Mathis | B : AUC déclarée = 80/20 groupé par avis, repondéré sur les pays 2017 (0,693) | Moyenne des bornes : moins justifiable |
 | 17:10 | Mathis | B : 800 itérations, 63 feuilles | Modèles plus régularisés : AUC groupée plus basse (0,701-0,705) |
 | 17:15 | Rayane | Commande unique `jupyter nbconvert --execute`, graine 42, LightGBM déterministe | Script séparé : doublon avec le notebook |
+| 17:20 | Mathis | A : moyenne de 3 modèles (graines 42, 7, 2026) puis arrondi à l'entier, décalage 0,2 choisi sur 2015 ; MAE 2016 2,534 → 2,511 | Interactions pays × CPV3, pays × procédure, pays × acheteur : 2,538, aucun gain ; décalage choisi sur 2016 : aurait rendu le score 2016 optimiste |
+| 17:25 | Mathis | B : un poids par avis (1 / nombre de lots identiques) + variables de contexte pays × secteur calculées sans étiquette ; AUC déclarée 0,693 → 0,716 | Pondération supplémentaire par la répartition des pays 2017 : 0,708 ; arbres plus petits (31 feuilles) : 0,694 |
+| 17:35 | Thierry | Support de présentation de 6 diapositives, une idée et un chiffre par diapositive | Plus de diapositives : interdit (6 maximum) |
+

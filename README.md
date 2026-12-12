@@ -20,7 +20,7 @@ Placer les fichiers de la séance, **sans les renommer**, dans `data/` :
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace S6_pipeline.ipynb
 ```
 
-Durée mesurée : ~4 minutes sur un portable 8 cœurs (limite : 20 min). Aucun accès réseau, aucun modèle
+Durée mesurée : ~7 minutes sur un portable 8 cœurs (limite : 20 min). Aucun accès réseau, aucun modèle
 pré-entraîné rechargé : tout est réentraîné à chaque exécution. Graine unique `SEED = 42`, LightGBM en mode déterministe.
 
 ## Ce que la commande réécrit
@@ -56,10 +56,10 @@ Après le notebook, `S6_E03_note.pdf` est régénérée à partir des tableaux d
 
 | Question | Métrique | Modèle | Baseline naïf |
 |---|---|---|---|
-| A | MAE | 2,534 | 3,221 |
-| B (déclaré) | AUC | 0,693 | 0,500 |
-| B optimiste (80/20 aléatoire) | AUC | 0,887 | 0,500 |
-| B pessimiste (pays inconnus) | AUC | 0,591 | 0,500 |
+| A | MAE | 2,511 | 3,221 |
+| B (déclaré) | AUC | 0,716 | 0,500 |
+| B optimiste (80/20 aléatoire) | AUC | 0,839 | 0,500 |
+| B pessimiste (pays inconnus) | AUC | 0,586 | 0,500 |
 
 ## Dépôt Git (séance)
 
