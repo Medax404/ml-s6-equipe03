@@ -1,0 +1,6 @@
+data/
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+PAQUET_S6_*/
+Projet_ML_Consignes_Etudiants.docx
