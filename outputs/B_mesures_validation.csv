@@ -1,8 +1,9 @@
 mesure,AUC,n_lignes_validation
 Baseline naïf (probabilité constante),0.5,21239
 Taux PME du pays seul (80/20 groupé avis),0.5695,21239
-LightGBM sans pays (80/20 groupé avis),0.7154,21239
-LightGBM 80/20 aléatoire stratifié (optimiste),0.839,21238
-LightGBM 80/20 groupé par avis,0.721,21239
-"LightGBM 80/20 groupé par avis, pondéré pays 2017 (déclaré)",0.7156,21239
-LightGBM GroupKFold pays (pessimiste),0.5864,106189
+CatBoost rapide sans pays (80/20 groupé avis),0.7145,21239
+CatBoost rapide avec pays (80/20 groupé avis),0.7274,21239
+CatBoost rapide 80/20 aléatoire stratifié (optimiste),0.8621,21238
+CatBoost 80/20 groupé par avis,0.7366,21239
+"CatBoost 80/20 groupé par avis, pondéré pays 2017 (déclaré)",0.7347,21239
+"CatBoost rapide GroupKFold pays, 3 plis (pessimiste)",0.563,106189
