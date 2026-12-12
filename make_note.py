@@ -9,6 +9,10 @@ from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, Tab
                                 PageBreak, Image, KeepTogether)
 
 EQUIPE = "03"
+import csv as _csv
+_r = next(_csv.DictReader(open("outputs/A_regle_2017.csv")))
+N17 = f"{int(_r['n_signales_2017']):,}".replace(",", " ")
+P17 = round(100 * int(_r["n_signales_2017"]) / int(_r["n_test_2017"]))
 OUT = f"S6_E{EQUIPE}_note.pdf"
 
 ss = getSampleStyleSheet()
@@ -52,7 +56,7 @@ story += [
 # ---------------------------------------------------------------- A
 story += [
     P("A. Où la concurrence est-elle structurellement faible, et où concentrer la publicité ?", h2),
-    P("Réponse : cibler en priorité les fournitures médicales en Pologne (CPV 33) : 65 979 des 124 556 avis 2017 que "
+    P(f"Réponse : cibler en priorité les fournitures médicales en Pologne (CPV 33) : 61 559 des {N17} avis 2017 que "
       "notre modèle signale à 2 offres ou moins s'y trouvent, dans un segment où 48,5 % des marchés (162 328 sur "
       "334 990) n'ont reçu qu'une offre chaque année de 2012 à 2016.", answer),
 
@@ -60,8 +64,8 @@ story += [
     P("<b>Action :</b> à chaque publication d'avis, calculer le nombre d'offres prédit ; si la prédiction est "
       "<b>inférieure ou égale à 2 offres</b>, déclencher un effort de publicité (diffusion élargie, relance des "
       "fournisseurs du secteur). <b>Cible et volume :</b> sur les 479 781 marchés 2017, la règle signale "
-      "124 556 marchés (26 %). Les moyens étant limités, on traite d'abord les cinq segments du tableau ci-dessous "
-      "(71 939 marchés signalés), puis les 18 autres segments structurellement faibles listés dans "
+      f"{N17} marchés ({P17} %). Les moyens étant limités, on traite d'abord les cinq segments du tableau ci-dessous "
+      "(67 507 marchés signalés), puis les 18 autres segments structurellement faibles listés dans "
       "<i>outputs/A_segments_faible_concurrence.csv</i>. <b>Horizon :</b> 12 mois (avis publiés en 2018). "
       "<b>Indicateur de suivi :</b> part de marchés à offre unique dans les segments ciblés, comparée à leur niveau "
       "2012-2016 (47 à 51 % pour la Pologne CPV 33)."),
@@ -79,15 +83,15 @@ story += [
         ["Rang", "Segment", "Marchés 2012-16", "Offres médiane", "Offre unique (nb, %)", "Min–max annuel",
          "Avis 2017 signalés"],
         ["1", "Pologne · fournitures médicales et pharmaceutiques (CPV 33) · fournitures", "334 990", "2",
-         "162 328 (48,5 %)", "47,1 – 50,9 %", "65 979 sur 78 133"],
+         "162 328 (48,5 %)", "47,1 – 50,9 %", "61 559 sur 78 133"],
         ["2", "Pologne · services agricoles, forestiers, espaces verts (CPV 77) · services", "19 709", "1",
-         "11 209 (56,9 %)", "50,3 – 66,4 %", "2 165 sur 2 913"],
+         "11 209 (56,9 %)", "50,3 – 66,4 %", "2 161 sur 2 913"],
         ["3", "Pologne · réparation et maintenance (CPV 50) · services", "10 229", "1", "5 233 (51,2 %)",
-         "49,4 – 54,9 %", "1 683 sur 2 155"],
+         "49,4 – 54,9 %", "1 652 sur 2 155"],
         ["4", "Hongrie · fournitures médicales (CPV 33) · fournitures", "6 166", "2", "2 597 (42,1 %)",
-         "32,5 – 46,9 %", "1 159 sur 1 964"],
+         "32,5 – 46,9 %", "1 217 sur 1 964"],
         ["5", "Pologne · équipements de laboratoire et de précision (CPV 38) · fournitures", "11 875", "1",
-         "7 567 (63,7 %)", "59,4 – 67,2 %", "953 sur 960"],
+         "7 567 (63,7 %)", "59,4 – 67,2 %", "918 sur 960"],
     ], [1.1 * cm, 5.6 * cm, 1.9 * cm, 1.6 * cm, 2.6 * cm, 2.3 * cm, 2.7 * cm]),
     Spacer(1, 3),
     P("Hors pays, la même faiblesse se retrouve dans plusieurs secteurs européens en procédure ouverte : équipements "
@@ -101,16 +105,18 @@ story += [
         ["Naïf : toujours 3 offres (médiane)", "3,22", "—"],
         ["Médiane de chaque pays", "3,10", "3,7 %"],
         ["Notre modèle sans la variable pays", "2,71", "15,9 %"],
-        ["Notre modèle complet (déclaré pour 2017)", "2,53", "21,3 %"],
-        ["Règle « ≤ 2 offres prédites » sur 2016", "81 680 signalés : 48 208 à offre unique (59,0 %, contre 27,7 % au hasard)",
-         "52 % des 93 063 offres uniques captées"],
+        ["Notre modèle complet, arrondi à l'entier (déclaré pour 2017)", "2,51", "22,0 %"],
+        ["Règle « ≤ 2 offres prédites » sur 2016", "79 316 signalés : 47 417 à offre unique (59,8 %, contre 27,7 % au hasard)",
+         "51 % des 93 063 offres uniques captées"],
     ], [6.0 * cm, 7.0 * cm, 4.5 * cm]),
     Spacer(1, 2),
     P("La MAE (écart moyen absolu entre offres prédites et réelles) a été retenue parce qu'une erreur de 10 offres "
       "sur un gros appel d'offres ne doit pas peser plus qu'elle ne coûte : le modèle est entraîné à viser la valeur "
-      "médiane, pas la moyenne tirée par quelques marchés à des centaines d'offres. Le seuil de 2 offres est un compromis : "
-      "à 1,5 offre la règle est plus précise (68,7 %) mais ne capte que 35 % des offres uniques ; à 3 offres elle capte "
-      "78 % mais signale la moitié des marchés, ce qui dilue l'effort.", small),
+      "médiane, pas la moyenne tirée par quelques marchés à des centaines d'offres. Le modèle soumis est la moyenne de "
+      "trois modèles, arrondie à l'entier puisque le nombre d'offres en est un ; le réglage de l'arrondi a été choisi "
+      "sur 2015, sans regarder 2016. Le seuil de 2 offres est un compromis : à 1,5 offre la règle est plus précise "
+      "(68,8 %) mais ne capte que 34 % des offres uniques ; à 3 offres elle capte 78 % mais signale la moitié des "
+      "marchés, ce qui dilue l'effort.", small),
 
     P("Limites et conditions d'invalidation", h3),
     P("1) La liste est dominée par la Pologne, qui représente 110 892 des 479 781 avis 2017 : une partie du signal "
@@ -118,7 +124,7 @@ story += [
       "même sans connaître le pays (2,71 contre 3,10), ce qui montre qu'il exploite l'objet du marché et la procédure. "
       "2) Le modèle repère des marchés où la concurrence <i>est</i> faible ; il ne dit pas que la publicité la "
       "renforcera, d'où le groupe témoin. 3) <b>La recommandation tombe si</b> la précision de la règle sur les "
-      "avis 2017 attribués descend sous 45 % (contre 59 % en 2016), ou si la part d'offre unique du segment 1 sort de "
+      "avis 2017 attribués descend sous 45 % (contre 59,8 % en 2016), ou si la part d'offre unique du segment 1 sort de "
       "la fourchette 47-51 % observée depuis 2012 sans action de notre part : la faiblesse ne serait plus structurelle."),
 ]
 
@@ -126,39 +132,41 @@ story.append(PageBreak())
 # ---------------------------------------------------------------- B
 story += [
     P("B. Quels marchés sont les moins susceptibles d'être remportés par une PME ?", h2),
-    P("Réponse : en ciblant les 20 % de marchés au score PME le plus bas (95 961 avis en 2017), on attend capter "
-      "environ 31 % des marchés non attribués à une PME, contre 20 % par un tirage au hasard, soit 1,5 fois mieux. "
-      "Ces marchés sont surtout des fournitures (71 %), et plus de la moitié portent sur le matériel médical.", answer),
+    P("Réponse : en ciblant les 20 % de marchés au score PME le plus bas (95 957 avis en 2017), on attend capter "
+      "environ 33 % des marchés non attribués à une PME, contre 20 % par un tirage au hasard, soit 1,6 fois mieux. "
+      "Le matériel médical en représente 44 % (42 453 avis).", answer),
 
     P("Recommandation", h3),
     P("<b>Action :</b> concentrer les actions d'accès des PME (allotissement, simplification des exigences de capacité, "
-      "information des PME du secteur) sur les avis dont la probabilité PME prédite est <b>inférieure ou égale à 0,21</b>. "
-      "<b>Volume :</b> 95 961 des 479 781 avis 2017 (20 %). <b>Profil :</b> 68 236 fournitures (71 %, contre 59 % de "
-      "l'ensemble), 54 954 avis de la division CPV 33 (matériel médical) ; principaux pays : Pologne (22 428), France "
-      "(15 069), Roumanie (13 592), Espagne (10 844). <b>Horizon :</b> 12 mois. <b>Indicateur :</b> part des marchés "
+      "information des PME du secteur) sur les avis dont la probabilité PME prédite est <b>inférieure ou égale à 0,27</b>. "
+      "<b>Volume :</b> 95 957 des 479 781 avis 2017 (20 %). <b>Profil :</b> 42 453 avis de la division CPV 33 (matériel "
+      "médical), 59 338 fournitures (62 %, contre 59 % de l'ensemble) ; principaux pays : Pologne (24 162), France "
+      "(17 250), Espagne (12 899), Italie (6 840). <b>Horizon :</b> 12 mois. <b>Indicateur :</b> part des marchés "
       "ciblés effectivement remportés par une PME, à comparer à un groupe témoin de 20 % des avis ciblés laissés sans "
       "action, tiré au hasard."),
-    P("<b>Pourquoi 20 % et pas plus :</b> parmi les marchés ciblés, 76 % ne vont pas à une PME (3 236 sur 4 248 en "
+    P("<b>Pourquoi 20 % et pas plus :</b> parmi les marchés ciblés, 81 % ne vont pas à une PME (3 430 sur 4 248 en "
       "validation, contre 49,5 % en moyenne). Une action sur un marché qui serait allé à une PME de toute façon est un "
-      "coût perdu. Entre 20 et 30 % de ciblage, chaque marché ajouté n'est plus non-PME qu'à 64 % ; entre 30 et 40 %, "
-      "à 53 %, presque la moyenne (49,5 %). Au-delà de 30 %, on paie l'action au prix d'un tirage au hasard. Si "
-      "l'action est peu coûteuse, on peut monter à 30 % (143 934 avis, seuil 0,30)."),
+      "coût perdu. Entre 10 et 20 % de ciblage, chaque marché ajouté est encore non-PME à 75 % ; entre 20 et 30 %, à "
+      "59 % seulement, et entre 30 et 40 % à 56 %, près de la moyenne (49,5 %). Au-delà de 20 %, l'action rapporte "
+      "à peine plus qu'un tirage au hasard. Si l'action est peu coûteuse, on peut monter à 30 % (143 947 avis, seuil 0,36)."),
 
     P("Preuve : trois mesures de validation qui encadrent le résultat attendu en 2017", h3),
     table([
         ["Mesure (106 189 marchés étiquetés 2015-2016)", "AUC", "Ce qu'elle représente"],
         ["Naïf : même probabilité pour tous", "0,50", "aucune capacité à classer"],
-        ["Découpage aléatoire 80/20", "0,89", "trop optimiste : des lots d'un même avis sont des deux côtés"],
-        ["Découpage 80/20 par avis, pondéré comme les pays de 2017 (déclaré)", "0,69", "avis jamais vus : notre estimation pour 2017"],
+        ["Découpage aléatoire 80/20", "0,84", "trop optimiste : des lots d'un même avis sont des deux côtés"],
+        ["Découpage 80/20 par avis, pondéré comme les pays de 2017 (déclaré)", "0,72", "avis jamais vus : notre estimation pour 2017"],
         ["Découpage par pays (pays jamais vus)", "0,59", "borne basse : nouvelle population déclarante"],
         ["Ciblage des 20 % les plus bas (validation par avis / par pays)", "—",
-         "31 % des non-PME du jeu de validation captés (3 236 marchés) / 25 % (13 224 sur 52 592), contre 20 % au hasard"],
+         "33 % des non-PME du jeu de validation captés (3 430 marchés) / 26 % (13 485 sur 52 592), contre 20 % au hasard"],
     ], [7.2 * cm, 1.2 * cm, 9.1 * cm]),
     Spacer(1, 2),
     P("L'AUC est la probabilité qu'un marché non-PME tiré au hasard reçoive un score plus bas qu'un marché PME : "
       "0,5 = hasard, 1 = classement parfait. Elle évalue ce qui sert la décision, l'ordre de priorité des marchés, "
       "sans dépendre d'un seuil fixé à l'avance. 82 540 des 106 189 lignes étiquetées appartiennent à un avis "
-      "comportant plusieurs lots identiques : c'est pourquoi la mesure aléatoire (0,89) n'est pas retenue.", small),
+      "comportant plusieurs lots identiques : c'est pourquoi la mesure aléatoire (0,84) n'est pas retenue. Pour la même "
+      "raison, le modèle compte chaque avis une seule fois à l'apprentissage, et il utilise des variables de contexte "
+      "(volume d'avis du pays dans le secteur, part de fournitures du pays…) calculées sans aucune étiquette.", small),
 
     P("Dérive 2016 → 2017 et dépendance au pays", h3),
     P("La population qui déclare l'information PME change fortement. Un classifieur distingue les marchés étiquetés de "
@@ -166,13 +174,13 @@ story += [
       "La France pèse 44 % des étiquettes 2016 (46 696) mais 18 % des avis 2017 (88 131) ; la Roumanie compte 4 "
       "marchés étiquetés pour 41 150 avis 2017, la Lituanie et la Croatie aucun pour 10 446 et 7 850 avis. Pour ces "
       "pays, le score repose uniquement sur l'objet du marché, l'acheteur et la procédure : c'est la situation que "
-      "mesure la borne basse (0,59). Nous avons donc déclaré une performance de 0,69, et non 0,89."),
-    P("Le pays seul classe mal (AUC 0,57) ; le modèle sans pays atteint 0,68, contre 0,71 avec : l'essentiel de "
+      "mesure la borne basse (0,59). Nous avons donc déclaré une performance de 0,72, et non 0,84."),
+    P("Le pays seul classe mal (AUC 0,57) ; le modèle sans la variable pays atteint 0,72, autant qu'avec : "
       "l'information vient de l'objet du marché, de l'acheteur et de la procédure, pas de la nationalité. Le ciblage "
       "n'est donc pas une liste de pays déguisée, même si certains pays y sont plus présents."),
 
     P("Limites et conditions d'invalidation", h3),
-    P("1) L'AUC 2017 attendue se situe entre 0,59 et 0,71 ; nous annonçons 0,69. 2) Le score décrit qui gagne les "
+    P("1) L'AUC 2017 attendue se situe entre 0,59 et 0,72 ; nous annonçons 0,72, sans doute un peu optimiste. 2) Le score décrit qui gagne les "
       "marchés aujourd'hui ; il ne dit pas qu'une action changerait le gagnant, d'où le groupe témoin. 3) Les "
       "étiquettes manquent de façon non aléatoire : un acheteur qui déclare la taille du titulaire n'est pas un "
       "acheteur quelconque. <b>La recommandation tombe si</b> le score public 2017 publié en S7 est inférieur à "
@@ -187,11 +195,11 @@ story += [
     P("Annexe — graphiques et validation déclarée", h2),
     table([
         ["Question", "Métrique", "Validation 2016", "Baseline naïf 2016", "Protocole"],
-        ["A", "MAE", "2,534", "3,221", "entraînement 2009-2015, validation 2016, 336 034 marchés de 1 à 50 offres"],
-        ["B (déclaré)", "AUC", "0,693", "0,500", "80/20 par avis, pondéré pays 2017 (21 239 marchés)"],
-        ["B optimiste", "AUC", "0,887", "0,500", "80/20 aléatoire stratifié"],
-        ["B par avis", "AUC", "0,710", "0,500", "80/20 par avis, sans pondération"],
-        ["B pessimiste", "AUC", "0,591", "0,500", "groupes de pays, 5 plis (106 189 marchés)"],
+        ["A", "MAE", "2,511", "3,221", "entraînement 2009-2015, validation 2016, 336 034 marchés de 1 à 50 offres ; 3 graines, arrondi"],
+        ["B (déclaré)", "AUC", "0,716", "0,500", "80/20 par avis, pondéré pays 2017 (21 239 marchés)"],
+        ["B optimiste", "AUC", "0,839", "0,500", "80/20 aléatoire stratifié"],
+        ["B par avis", "AUC", "0,721", "0,500", "80/20 par avis, sans pondération"],
+        ["B pessimiste", "AUC", "0,586", "0,500", "groupes de pays, 5 plis (106 189 marchés)"],
     ], [2.2 * cm, 1.6 * cm, 2.4 * cm, 2.8 * cm, 8.5 * cm]),
     Spacer(1, 8),
 ]
