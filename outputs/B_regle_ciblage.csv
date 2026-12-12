@@ -1,13 +1,13 @@
 part_ciblee_%,n_cibles,n_non_PME_captes,capture_non_PME_%,capture_hasard_%,precision_non_PME_%,lift_vs_hasard,validation
-5,1062,931,8.9,5,87.7,1.77,80/20 groupé par avis
-10,2124,1715,16.3,10,80.7,1.63,80/20 groupé par avis
-20,4248,3236,30.8,20,76.2,1.54,80/20 groupé par avis
-30,6372,4593,43.7,30,72.1,1.46,80/20 groupé par avis
-40,8496,5714,54.3,40,67.3,1.36,80/20 groupé par avis
-50,10620,6795,64.6,50,64.0,1.29,80/20 groupé par avis
-5,5309,3572,6.8,5,67.3,1.36,GroupKFold pays
-10,10619,7132,13.6,10,67.2,1.36,GroupKFold pays
-20,21238,13224,25.1,20,62.3,1.26,GroupKFold pays
-30,31857,18839,35.8,30,59.1,1.19,GroupKFold pays
-40,42476,24544,46.7,40,57.8,1.17,GroupKFold pays
-50,53094,29543,56.2,50,55.6,1.12,GroupKFold pays
+5,1062,874,8.3,5,82.3,1.66,80/20 groupé par avis
+10,2124,1837,17.5,10,86.5,1.75,80/20 groupé par avis
+20,4248,3430,32.6,20,80.7,1.63,80/20 groupé par avis
+30,6372,4678,44.5,30,73.4,1.48,80/20 groupé par avis
+40,8496,5857,55.7,40,68.9,1.39,80/20 groupé par avis
+50,10620,6983,66.4,50,65.8,1.33,80/20 groupé par avis
+5,5309,3736,7.1,5,70.4,1.42,GroupKFold pays
+10,10619,7221,13.7,10,68.0,1.37,GroupKFold pays
+20,21238,13485,25.6,20,63.5,1.28,GroupKFold pays
+30,31857,19115,36.3,30,60.0,1.21,GroupKFold pays
+40,42476,24333,46.3,40,57.3,1.16,GroupKFold pays
+50,53094,29403,55.9,50,55.4,1.12,GroupKFold pays
